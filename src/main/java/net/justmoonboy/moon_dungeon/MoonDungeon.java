@@ -1,14 +1,15 @@
 package net.justmoonboy.moon_dungeon;
 
 import net.fabricmc.api.ModInitializer;
-
+import net.justmoonboy.moon_dungeon.block.ModBlocks;
+import net.justmoonboy.moon_dungeon.item.ModItems;
 import net.minecraft.resources.ResourceLocation;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class MoonDungeon implements ModInitializer {
-	public static final String MOD_ID = "moon-dungeon";
+	public static final String MOD_ID = "moon_dungeon";
 
 	// This logger is used to write text to the console and the log file.
 	// It is considered best practice to use your mod id as the logger's name.
@@ -22,6 +23,9 @@ public class MoonDungeon implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("Hello Fabric world!");
+
+		ModBlocks.initialize();
+		ModItems.initialize();
 	}
 
 	public static ResourceLocation id(String path) {

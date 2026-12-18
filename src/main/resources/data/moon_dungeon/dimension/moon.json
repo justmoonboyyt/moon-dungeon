@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "fixed",
+      "biome": "moon_dungeon:moon"
+    },
+    "settings": "minecraft:overworld"
+  }
+}

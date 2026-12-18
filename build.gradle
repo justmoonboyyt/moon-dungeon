@@ -34,7 +34,12 @@ repositories {
 		content { includeGroupByRegex "(dev\\.onyxstudios|org\\.ladysnake).*" }
 	}
 	maven {
-		name = "JitPack"
+		name = "DevAuth" // log into Microsoft account in the dev game
+		url = "https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1"
+		content { includeGroup "me.djtheredstoner" }
+	}
+	maven {
+		name = "JitPack" // Fabric-ASM, required by Porting Lib's extensions module
 		url = "https://jitpack.io"
 		content { includeGroupByRegex "com\\.github\\.Chocohead.*" }
 	}
@@ -52,6 +57,13 @@ loom {
 		"moon-dungeon" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
+		}
+	}
+
+	runs {
+		client {
+			property "devauth.enabled", "true"
+			property "devauth.account", "main"
 		}
 	}
 }
@@ -73,6 +85,9 @@ dependencies {
 	 "lazy_registration", "models", "model_data"].each { module ->
 		modImplementation "io.github.fabricators_of_create.Porting-Lib:${module}:${project.port_lib_version}"
 	}
+
+	// Lets me log into my Microsoft account in the dev client
+	modRuntimeOnly "me.djtheredstoner:DevAuth-fabric:${project.devauth_version}"
 
 	// Libraries Lodestone uses
 	modImplementation("dev.emi:trinkets:${project.trinkets_version}") { transitive = false }
