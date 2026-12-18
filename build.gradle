@@ -1,0 +1,131 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'maven-publish'
+}
+
+repositories {
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Modrinth"
+				url = "https://api.modrinth.com/maven"
+			}
+		}
+		// forRepositories(fg.repository) // Uncomment when using ForgeGradle
+		filter {
+			includeGroup "maven.modrinth"
+		}
+	}
+
+	// Needed for Lodestone's own dependencies.
+	maven {
+		name = "PortingLib"
+		url = "https://mvn.devos.one/releases/"
+		content { includeGroupByRegex "io\\.github\\.fabricators_of_create.*" }
+	}
+	maven {
+		name = "PortingLibSnapshots"
+		url = "https://mvn.devos.one/snapshots/"
+		content { includeGroupByRegex "io\\.github\\.fabricators_of_create.*" }
+	}
+	maven {
+		name = "Ladysnake" // Cardinal Components
+		url = "https://maven.ladysnake.org/releases"
+		content { includeGroupByRegex "(dev\\.onyxstudios|org\\.ladysnake).*" }
+	}
+	maven {
+		name = "JitPack"
+		url = "https://jitpack.io"
+		content { includeGroupByRegex "com\\.github\\.Chocohead.*" }
+	}
+	maven {
+		name = "TerraformersMC" // Trinkets
+		url = "https://maven.terraformersmc.com/"
+		content { includeGroupByRegex "(dev\\.emi|com\\.terraformersmc).*" }
+	}
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"moon-dungeon" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	// To change the versions see the gradle.properties file
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API. This is technically optional, but you probably want it anyway.
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Lodestone 1.21.1-1.7.0.5-fabric
+	modImplementation "maven.modrinth:bN3xUWdo:nvC6pFPc"
+
+	// Porting Lib modules Lodestone needs
+	["accessors", "base", "blocks", "core", "data", "extensions",
+	 "lazy_registration", "models", "model_data"].each { module ->
+		modImplementation "io.github.fabricators_of_create.Porting-Lib:${module}:${project.port_lib_version}"
+	}
+
+	// Libraries Lodestone uses
+	modImplementation("dev.emi:trinkets:${project.trinkets_version}") { transitive = false }
+	modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-base:${project.cca_version}"
+	modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${project.cca_version}"
+	modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-world:${project.cca_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+	// if it is present.
+	// If you remove this line, sources will not be generated.
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName"}
+	}
+}
+
+// configure the maven publication
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+
+	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
+	repositories {
+		// Add repositories to publish to here.
+		// Notice: This block does NOT have the same function as the block in the top level.
+		// The repositories here will be used for publishing your artifact, not for
+		// retrieving dependencies.
+	}
+}
