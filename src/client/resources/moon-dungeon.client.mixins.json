@@ -3,7 +3,8 @@
 	"package": "net.justmoonboy.moon_dungeon.client.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
-		"ExampleClientMixin"
+		"ExampleClientMixin",
+		"ParticleMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
