@@ -1,3 +1,5 @@
 {
-  "block.moon_dungeon.moon_rock": "Moon Rock"
+  "block.moon_dungeon.moon_rock": "Moon Rock",
+  "itemGroup.moon_dungeon": "Moon Dungeon",
+  "item.moon_dungeon.earthshine_dagger": "Earthshine Dagger"
 }

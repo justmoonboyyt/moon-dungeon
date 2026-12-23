@@ -1,0 +1,105 @@
+{
+  "count": 1,
+  "emitter_settings": {
+    "shape": {
+      "shape": "veil:point",
+      "dimensions": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "from_surface": true
+    },
+    "particle_settings": {
+      "random_initial_direction": true,
+      "particle_lifetime": 60,
+      "particle_speed": 0.1,
+      "base_particle_size": 0.1
+    }
+  },
+  "particle_data": {
+    "modules": [
+      {
+        "gradient": {
+          "color": -7164233
+        },
+        "interpolant": 0.0,
+        "module": "veil:color"
+      },
+      {
+        "strength": 0.96,
+        "module": "veil:drag"
+      },
+      {
+        "strength": 0.25,
+        "module": "veil:gravity"
+      },
+      {
+        "gradient": {
+          "color": -16727553
+        },
+        "brightness": 1.0,
+        "radius": 3.0,
+        "module": "veil:light"
+      },
+      {
+        "settings": [
+          {
+            "parentRotation": true,
+            "trailPointModifier": 1.0,
+            "trailColor": [
+              0.49888417,
+              0.58383983,
+              0.5927602,
+              0.62443435
+            ],
+            "trailWidthModifier": 0.25,
+            "trailLength": 10
+          },
+          {
+            "parentRotation": true,
+            "trailPointModifier": 1.0,
+            "trailColor": [
+              0.74539834,
+              0.9373474,
+              0.98642534,
+              0.6515837
+            ],
+            "trailWidthModifier": 0.1,
+            "trailLength": 5
+          }
+        ],
+        "module": "veil:trail"
+      },
+      {
+        "vector_field": {
+          "noise": {
+            "rotation_type_3d": "None",
+            "domain_warp_type": "OpenSimplex2",
+            "domain_warp_amp": 0.2,
+            "cellular_distance_function": "EuclideanSq",
+            "cellular_return_type": "Distance",
+            "noise_type": "OpenSimplex2",
+            "lacunarity": 0.46,
+            "gain": 0.92,
+            "frequency": 1.13,
+            "seed": 1337,
+            "fractal_type": "DomainWarpIndependent"
+          },
+          "strength": 0.04
+        },
+        "strength": 0.18,
+        "module": "veil:vector_field"
+      }
+    ],
+    "render_style": "veil:cube",
+    "face_velocity": true
+  },
+  "max_lifetime": 10,
+  "rate": 1
+}

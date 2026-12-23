@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "moon_dungeon:item/earthshine_dagger"
+  }
+}

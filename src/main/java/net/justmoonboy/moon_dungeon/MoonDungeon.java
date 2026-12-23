@@ -1,8 +1,10 @@
 package net.justmoonboy.moon_dungeon;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.justmoonboy.moon_dungeon.block.ModBlocks;
 import net.justmoonboy.moon_dungeon.item.ModItems;
+import net.justmoonboy.moon_dungeon.network.StealthStrikeParticlePayload;
 import net.minecraft.resources.ResourceLocation;
 
 import org.slf4j.Logger;
@@ -26,6 +28,10 @@ public class MoonDungeon implements ModInitializer {
 
 		ModBlocks.initialize();
 		ModItems.initialize();
+		PayloadTypeRegistry.playS2C().register(
+				StealthStrikeParticlePayload.TYPE,
+				StealthStrikeParticlePayload.CODEC
+		);
 	}
 
 	public static ResourceLocation id(String path) {
