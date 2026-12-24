@@ -21,11 +21,12 @@ public class StealthStrike {
     private StealthStrike() {}
 
     public static float apply(LivingEntity target, DamageSource source, float amount) {
-        if (target.level().isClientSide()) return amount;
 
+        if (target.level().isClientSide()) return amount;
         if (!(source.getEntity() instanceof Player attacker)) return amount;
         if (!attacker.getOffhandItem().is(ModItems.EARTHSHINE_DAGGER)) return amount;
-
+        if (!attacker.getMainHandItem().is(ModItems.EARTHSHINE_DAGGER)) return amount;
+        if (source.getDirectEntity() != attacker) return amount;
         if (!(target instanceof Mob mob)) return amount;
         if (mob.getTarget() == attacker) return amount;
 
