@@ -36,7 +36,6 @@ public class MoonSkyRenderer implements DimensionRenderingRegistry.SkyRenderer {
 
     public static void register() {
         DimensionRenderingRegistry.registerSkyRenderer(MOON, new MoonSkyRenderer());
-        // The moon has no clouds: an empty renderer replaces the vanilla one.
         DimensionRenderingRegistry.registerCloudRenderer(MOON, context -> {});
     }
 
